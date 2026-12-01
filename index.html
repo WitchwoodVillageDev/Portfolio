@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jesse Musgrove · Senior Software Engineer</title>
+<meta name="description" content="Jesse Musgrove, senior software engineer with 12+ years building business-critical healthcare software. Python, C#, Java, React, TypeScript, system architecture and AI.">
+<meta property="og:title" content="Jesse Musgrove · Senior Software Engineer">
+<meta property="og:description" content="Projects, experience and contact details.">
+<meta property="og:url" content="https://www.jessemusgrove.com/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6fdf'/><text x='16' y='22' font-family='monospace' font-size='16' font-weight='700' text-anchor='middle' fill='white'>JM</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfbfa; --surface: #ffffff; --text: #16181d; --muted: #5d6370;
+    --border: #e4e5e8; --accent: #2f6fdf; --accent-soft: #e8f0fd; --tag: #f1f2f4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --surface: #171a20; --text: #e8eaee; --muted: #9aa1ad;
+      --border: #272b33; --accent: #6b9cff; --accent-soft: #1a2640; --tag: #20242c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 Inter, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent);
+        backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  nav .brand { font-weight: 700; color: var(--text); }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; font-size: 15px; }
+  nav ul a { color: var(--muted); }
+  nav ul a:hover { color: var(--text); text-decoration: none; }
+
+  header.hero { padding-top: 96px; padding-bottom: 72px; }
+  .eyebrow { color: var(--accent); font-size: 14px; margin-bottom: 14px; }
+  h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 20px; }
+  .lede { font-size: 19px; color: var(--muted); max-width: 620px; margin: 0 0 32px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px;
+         border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+  .btn:hover { text-decoration: none; border-color: var(--muted); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); margin-top: 28px; }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22a55b; box-shadow: 0 0 0 4px color-mix(in srgb, #22a55b 20%, transparent); }
+
+  section { padding: 64px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 0 0 28px; font-weight: 600; }
+  h3 { font-size: 19px; margin: 0 0 6px; letter-spacing: -0.01em; }
+
+  .about { display: grid; grid-template-columns: 1fr 240px; gap: 48px; }
+  .about p { margin: 0 0 16px; }
+  .skills h4 { font-size: 13px; color: var(--muted); margin: 0 0 8px; font-weight: 500; }
+  .skills div { margin-bottom: 18px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+  .tags li { background: var(--tag); border-radius: 6px; padding: 3px 9px; font-size: 13px; font-family: "JetBrains Mono", monospace; }
+
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px;
+          display: flex; flex-direction: column; transition: border-color .15s, transform .15s; }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card p { color: var(--muted); margin: 0 0 18px; flex: 1; font-size: 15px; }
+  .card .links { display: flex; gap: 16px; font-size: 14px; font-weight: 500; margin-top: 16px; }
+  .card.featured { grid-column: 1 / -1; background: linear-gradient(135deg, var(--accent-soft), var(--surface) 60%); }
+
+  .job { display: grid; grid-template-columns: 160px 1fr; gap: 24px; padding: 20px 0; }
+  .job + .job { border-top: 1px dashed var(--border); }
+  .job .when { color: var(--muted); font-size: 14px; padding-top: 3px; }
+  .job .org { color: var(--muted); font-size: 15px; margin-bottom: 8px; }
+  .job ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+
+  .contact { text-align: center; padding: 80px 0; }
+  .contact h3 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -0.02em; margin-bottom: 12px; }
+  .contact p { color: var(--muted); max-width: 480px; margin: 0 auto 28px; }
+  .contact .actions { justify-content: center; }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 0 16px; }
+    nav ul { gap: 14px; font-size: 14px; }
+    nav ul li.hide-sm { display: none; }
+    header.hero { padding-top: 64px; padding-bottom: 48px; }
+    .about { grid-template-columns: 1fr; gap: 24px; }
+    .projects { grid-template-columns: 1fr; }
+    .job { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Jesse Musgrove</a>
+    <ul>
+      <li class="hide-sm"><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero wrap">
+    <div class="eyebrow mono">Senior Software Engineer · Verona, WI</div>
+    <h1>I build software that holds up under real-world load.</h1>
+    <p class="lede">12+ years designing, building and shipping business-critical applications in regulated healthcare, from full rewrites of core systems to performance fixes felt by millions of users. Today I build games, write about scalable design, and work AI into everything I ship.</p>
+    <div class="actions">
+      <a class="btn primary" href="#work">See my work</a>
+      <a class="btn" href="resume.pdf">Résumé (PDF)</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+    <div class="status">Open to new opportunities</div>
+  </header>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>About</h2>
+        <p>I spent a decade at Epic Systems working on the software hospitals rely on every day: releasing medical records, detecting HIPAA violations and keeping patient data accurate. I led full rewrites of core applications, tracked down performance bottlenecks in shared infrastructure, and screened hundreds of engineering candidates.</p>
+        <p>I like taking a system that works but struggles, finding the real cause and redesigning it so it's faster, simpler and easier to automate. I'm comfortable owning work end to end: design, implementation, testing, deployment and support.</p>
+        <p>Since 2024 I've been the sole developer on an independent game team and have written tutorials on scalable software design read by tens of thousands of developers. I'm looking for a senior engineering role where architecture, performance and AI matter.</p>
+      </div>
+      <div class="skills">
+        <div>
+          <h4>Languages</h4>
+          <ul class="tags"><li>Python</li><li>C#</li><li>Java</li><li>TypeScript</li><li>JavaScript</li><li>C</li></ul>
+        </div>
+        <div>
+          <h4>Frameworks &amp; web</h4>
+          <ul class="tags"><li>.NET</li><li>React</li><li>HTML5/CSS</li></ul>
+        </div>
+        <div>
+          <h4>AI &amp; cloud</h4>
+          <ul class="tags"><li>LLM integration</li><li>Machine learning</li><li>Claude Code</li><li>AWS</li><li>Azure</li></ul>
+        </div>
+        <div>
+          <h4>Engineering</h4>
+          <ul class="tags"><li>System architecture</li><li>Performance</li><li>Root-cause analysis</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <div class="projects">
+        <article class="card featured">
+          <h3>Process-queue optimization</h3>
+          <p>Found a major inefficiency in a core process-queuing tool shared across Epic's software. The fix sped up hundreds of workflows used by millions of hospital staff every day.</p>
+          <ul class="tags"><li>Performance</li><li>Root-cause analysis</li><li>Healthcare scale</li></ul>
+        </article>
+        <article class="card">
+          <h3>Medical records release rewrite</h3>
+          <p>Led the full rewrite of the application hospitals use to release medical records. The new design enabled automation that cut hospitals' staffing costs.</p>
+          <ul class="tags"><li>Architecture</li><li>Automation</li></ul>
+        </article>
+        <article class="card">
+          <h3>HIPAA violation detection</h3>
+          <p>Led the full rewrite of the tool security specialists use to detect improper access to patient records by staff.</p>
+          <ul class="tags"><li>Security</li><li>Compliance</li></ul>
+        </article>
+        <article class="card">
+          <h3>Expired-record identification</h3>
+          <p>Built an application that matches patient records against Equifax data to flag deceased patients, making large-scale research more accurate and saving hospitals money.</p>
+          <ul class="tags"><li>Data matching</li><li>Integration</li></ul>
+        </article>
+        <article class="card">
+          <h3>Indie game &amp; design tutorials</h3>
+          <p>Sole developer alongside an artist and sound engineer, owning design through release. Also wrote tutorials on scalable software design viewed by tens of thousands of developers.</p>
+          <ul class="tags"><li>Game dev</li><li>AI-assisted dev</li><li>Teaching</li></ul>
+          <div class="links"><a href="https://github.com/WitchwoodVillageDev">GitHub ↗</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <div class="job">
+        <div class="when mono">2024 – Present</div>
+        <div>
+          <h3>Indie Game Developer</h3>
+          <div class="org">Independent</div>
+          <ul>
+            <li>Sole software developer working with an artist and a sound engineer; own design, implementation, debugging and release</li>
+            <li>Created tutorials on scalable software design viewed by tens of thousands of aspiring developers</li>
+            <li>Use AI-assisted tools (Claude Code, GitHub Copilot, LLMs) daily to speed up development and debugging</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when mono">2014 – 2024</div>
+        <div>
+          <h3>Software Developer II</h3>
+          <div class="org">Epic Systems Corporation · Verona, WI</div>
+          <ul>
+            <li>Led full rewrites of core applications for medical records release and HIPAA violation detection</li>
+            <li>Built an application identifying expired patient records via Equifax data for large-scale research</li>
+            <li>Optimized a core process-queuing tool, speeding up hundreds of workflows used by millions of end users</li>
+            <li>Screened hundreds of software developer candidates and trained staff</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when mono">2013</div>
+        <div>
+          <h3>M.S. Computer Science</h3>
+          <div class="org">West Virginia University</div>
+          <ul>
+            <li>Research assistant: published papers and collaborated with NASA</li>
+            <li>President, Upsilon Pi Epsilon (Computer Science Honor Society)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <h2>Contact</h2>
+      <h3>Let's work together.</h3>
+      <p>I'm available for senior engineering roles and contract work. The fastest way to reach me is email.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:jesse.c.musgrove@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/WitchwoodVillageDev">GitHub</a>
+        <a class="btn" href="resume.pdf">Résumé</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Jesse Musgrove</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
