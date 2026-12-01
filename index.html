@@ -73,6 +73,9 @@
   .card:hover { border-color: var(--accent); transform: translateY(-2px); }
   .card p { color: var(--muted); margin: 0 0 18px; flex: 1; font-size: 15px; }
   .card .links { display: flex; gap: 16px; font-size: 14px; font-weight: 500; margin-top: 16px; }
+  .feature-list { margin: 0 0 18px; padding-left: 18px; color: var(--muted); font-size: 15px; }
+  .feature-list li { margin-bottom: 6px; }
+  .feature-list strong { color: var(--text); font-weight: 600; }
   .card.featured { grid-column: 1 / -1; background: linear-gradient(135deg, var(--accent-soft), var(--surface) 60%); }
 
   .job { display: grid; grid-template-columns: 160px 1fr; gap: 24px; padding: 20px 0; }
@@ -133,24 +136,24 @@
         <h2>About</h2>
         <p>I spent a decade at Epic Systems working on the software hospitals rely on every day: releasing medical records, detecting HIPAA violations and keeping patient data accurate. I led full rewrites of core applications, tracked down performance bottlenecks in shared infrastructure, and screened hundreds of engineering candidates.</p>
         <p>I like taking a system that works but struggles, finding the real cause and redesigning it so it's faster, simpler and easier to automate. I'm comfortable owning work end to end: design, implementation, testing, deployment and support.</p>
-        <p>Since 2024 I've been the sole developer on an independent game team and have written tutorials on scalable software design read by tens of thousands of developers. I'm looking for a senior engineering role where architecture, performance and AI matter.</p>
+        <p>Since 2024 I've worked independently: I built and run <a href="https://counterpoint-debate.com">Counterpoint</a> on Google Cloud, I'm the sole developer on an indie game team, and I've written tutorials on scalable software design read by tens of thousands of developers. I'm looking for a senior engineering role where architecture, performance and AI matter.</p>
       </div>
       <div class="skills">
         <div>
           <h4>Languages</h4>
-          <ul class="tags"><li>Python</li><li>C#</li><li>Java</li><li>TypeScript</li><li>JavaScript</li><li>C</li></ul>
+          <ul class="tags"><li>Python</li><li>C#</li><li>Java</li><li>JavaScript</li><li>TypeScript</li><li>C</li><li>SQL</li></ul>
         </div>
         <div>
           <h4>Frameworks &amp; web</h4>
-          <ul class="tags"><li>.NET</li><li>React</li><li>HTML5/CSS</li></ul>
+          <ul class="tags"><li>Node.js</li><li>Express</li><li>.NET</li><li>React</li><li>WebRTC</li><li>Socket.IO</li><li>PostgreSQL</li></ul>
         </div>
         <div>
           <h4>AI &amp; cloud</h4>
-          <ul class="tags"><li>LLM integration</li><li>Machine learning</li><li>Claude Code</li><li>AWS</li><li>Azure</li></ul>
+          <ul class="tags"><li>LLM integration</li><li>Vertex AI / Gemini</li><li>Machine learning</li><li>Claude Code</li><li>Google Cloud</li><li>AWS</li><li>Azure</li></ul>
         </div>
         <div>
           <h4>Engineering</h4>
-          <ul class="tags"><li>System architecture</li><li>Performance</li><li>Root-cause analysis</li></ul>
+          <ul class="tags"><li>System architecture</li><li>CI/CD</li><li>Performance</li><li>Root-cause analysis</li></ul>
         </div>
       </div>
     </div>
@@ -162,8 +165,14 @@
       <div class="projects">
         <article class="card featured">
           <h3>Counterpoint: live debates with AI fact checking</h3>
-          <p>A video and audio debate platform where an AI fact checker follows the conversation in real time, checking claims as they're made so viewers can judge arguments on the facts.</p>
-          <ul class="tags"><li>Real-time video/audio</li><li>LLM integration</li><li>Full-stack</li></ul>
+          <p>A live video and audio debate platform I designed, built and run end to end. Debaters pick a topic, get matched, and argue in timed mic turns while Gemini, grounded with Google Search, fact-checks claims as they're made.</p>
+          <ul class="feature-list">
+            <li><strong>Real-time:</strong> peer-to-peer WebRTC video and audio, Socket.IO for matching, mic turns and chat, plus a self-hosted coturn relay for strict networks</li>
+            <li><strong>Backend:</strong> Node.js 22 and Express in modules for auth, lobby, debate rules, fact-checking, moderation and profiles; PostgreSQL 16 with migrations that run on startup</li>
+            <li><strong>Accounts &amp; safety:</strong> email verification, Google sign-in, scrypt password hashing, offensive-name filtering</li>
+            <li><strong>Cloud &amp; delivery:</strong> Cloud Run, Cloud SQL, Vertex AI and Secret Manager on Google Cloud. GitHub Actions runs tests against a real Postgres, deploys on every push without stored keys (Workload Identity Federation), then checks the live site, fact-checking and the video relay from a real Chrome browser</li>
+          </ul>
+          <ul class="tags"><li>Node.js</li><li>WebRTC</li><li>Socket.IO</li><li>PostgreSQL</li><li>Vertex AI / Gemini</li><li>Google Cloud</li><li>GitHub Actions</li></ul>
           <div class="links"><a href="https://counterpoint-debate.com">Visit counterpoint-debate.com ↗</a></div>
         </article>
         <article class="card featured">
@@ -205,7 +214,7 @@
           <h3>Independent Developer</h3>
           <div class="org">Independent</div>
           <ul>
-            <li>Built <a href="https://counterpoint-debate.com">Counterpoint</a>, a video/audio debate platform with live AI fact checking</li>
+            <li>Designed, built and operate <a href="https://counterpoint-debate.com">Counterpoint</a>, a live video/audio debate platform with real-time AI fact checking (Node.js, WebRTC, PostgreSQL, Gemini on Google Cloud)</li>
             <li>Sole software developer working with an artist and a sound engineer; own design, implementation, debugging and release</li>
             <li>Created tutorials on scalable software design viewed by tens of thousands of aspiring developers</li>
             <li>Use AI-assisted tools (Claude Code, GitHub Copilot, LLMs) daily to speed up development and debugging</li>
