@@ -78,6 +78,17 @@
   .feature-list strong { color: var(--text); font-weight: 600; }
   .shot { display: block; margin: -8px -8px 20px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #0d0e16; }
   .shot img { display: block; width: 100%; height: auto; }
+  .play { margin-top: 18px; padding: 16px; border-radius: 10px; background: var(--tag); }
+  .play-label { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+  .play-label span { font-weight: 400; color: var(--muted); }
+  .play-games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .play-btn { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: var(--surface);
+              border: 1px solid var(--border); color: var(--muted); font-size: 13px; line-height: 1.35; }
+  .play-btn:hover { border-color: var(--accent); text-decoration: none; }
+  .play-btn img { width: 32px; height: 32px; image-rendering: pixelated; border-radius: 4px; flex: none; }
+  .play-btn strong { display: block; color: var(--text); font-size: 15px; }
+  .play-btn strong::after { content: " ▶"; color: var(--accent); font-size: 11px; }
+  @media (max-width: 720px) { .play-games { grid-template-columns: 1fr; } }
   .card.featured { grid-column: 1 / -1; background: linear-gradient(135deg, var(--accent-soft), var(--surface) 60%); }
 
   .job { display: grid; grid-template-columns: 160px 1fr; gap: 24px; padding: 20px 0; }
@@ -178,15 +189,23 @@
           <div class="links"><a href="https://counterpoint-debate.com">Visit counterpoint-debate.com ↗</a></div>
         </article>
         <article class="card featured">
-          <a class="shot" href="https://github.com/WitchwoodVillageDev/RetroArcade"><img src="img/retro-arcade.webp" width="1287" height="728" loading="lazy" alt="Retro Arcade launcher: a grid of 20 pixel-art game thumbnails with Rustwake, a side-scrolling shooter, selected"></a>
+          <a class="shot" href="play/rustwake/"><img src="img/retro-arcade.webp" width="1287" height="728" loading="lazy" alt="Retro Arcade launcher: a grid of 20 pixel-art game thumbnails with Rustwake, a side-scrolling shooter, selected"></a>
           <h3>Retro Arcade: 20 games in Godot</h3>
-          <p>Twenty retro games built in Godot 4.6, from a platformer, dungeon crawler and fighting game to tower defence, a turn-based RPG and a rhythm game, plus a launcher that runs them all. Each one plays with mouse and keyboard or a controller.</p>
+          <p>Twenty retro games built in Godot 4.6, from a platformer, dungeon crawler and fighting game to tower defence, a turn-based RPG and a rhythm game, plus a launcher that runs them all. Three of them run right here in the browser. Each one plays with mouse and keyboard or a controller.</p>
           <ul class="feature-list">
             <li><strong>Shared engine kit:</strong> one base class handles title, pause, game over, HUD, high scores and screen shake, so each of the 19 newer games is a single script that overrides four hooks. The kit also covers unified keyboard, mouse and controller input (twin-stick aiming, rumble), particles and effects</li>
             <li><strong>Sound in code:</strong> every sound effect and chiptune track is synthesised at runtime, with no audio files</li>
             <li><strong>Tested and packaged:</strong> headless smoke tests play each game with random input; Python scripts set up all 21 projects, sync the kit, generate icons and export a standalone Windows .exe for every game</li>
           </ul>
           <ul class="tags"><li>Godot 4.6</li><li>GDScript</li><li>Game architecture</li><li>Python tooling</li><li>Automated testing</li></ul>
+          <div class="play">
+            <div class="play-label">Play in your browser <span>· desktop, keyboard or controller</span></div>
+            <div class="play-games">
+              <a class="play-btn" href="play/rustwake/"><img src="play/rustwake/icon.png" alt="" width="32" height="32"><span><strong>Rustwake</strong>Side-scrolling shooter</span></a>
+              <a class="play-btn" href="play/hopscale/"><img src="play/hopscale/icon.png" alt="" width="32" height="32"><span><strong>Hopscale</strong>Platformer</span></a>
+              <a class="play-btn" href="play/gemfall/"><img src="play/gemfall/icon.png" alt="" width="32" height="32"><span><strong>Gemfall</strong>Match-three puzzle</span></a>
+            </div>
+          </div>
           <div class="links"><a href="https://github.com/WitchwoodVillageDev/RetroArcade">Source on GitHub ↗</a></div>
         </article>
         <article class="card featured">
