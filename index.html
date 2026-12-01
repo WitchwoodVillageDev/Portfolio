@@ -76,6 +76,8 @@
   .feature-list { margin: 0 0 18px; padding-left: 18px; color: var(--muted); font-size: 15px; }
   .feature-list li { margin-bottom: 6px; }
   .feature-list strong { color: var(--text); font-weight: 600; }
+  .shot { display: block; margin: -8px -8px 20px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #0d0e16; }
+  .shot img { display: block; width: 100%; height: auto; }
   .card.featured { grid-column: 1 / -1; background: linear-gradient(135deg, var(--accent-soft), var(--surface) 60%); }
 
   .job { display: grid; grid-template-columns: 160px 1fr; gap: 24px; padding: 20px 0; }
@@ -141,11 +143,11 @@
       <div class="skills">
         <div>
           <h4>Languages</h4>
-          <ul class="tags"><li>Python</li><li>C#</li><li>Java</li><li>JavaScript</li><li>TypeScript</li><li>C</li><li>SQL</li></ul>
+          <ul class="tags"><li>Python</li><li>C#</li><li>Java</li><li>JavaScript</li><li>TypeScript</li><li>C</li><li>SQL</li><li>GDScript</li></ul>
         </div>
         <div>
           <h4>Frameworks &amp; web</h4>
-          <ul class="tags"><li>Node.js</li><li>Express</li><li>.NET</li><li>React</li><li>WebRTC</li><li>Socket.IO</li><li>PostgreSQL</li></ul>
+          <ul class="tags"><li>Node.js</li><li>Express</li><li>Godot</li><li>.NET</li><li>React</li><li>WebRTC</li><li>Socket.IO</li><li>PostgreSQL</li></ul>
         </div>
         <div>
           <h4>AI &amp; cloud</h4>
@@ -174,6 +176,18 @@
           </ul>
           <ul class="tags"><li>Node.js</li><li>WebRTC</li><li>Socket.IO</li><li>PostgreSQL</li><li>Vertex AI / Gemini</li><li>Google Cloud</li><li>GitHub Actions</li></ul>
           <div class="links"><a href="https://counterpoint-debate.com">Visit counterpoint-debate.com ↗</a></div>
+        </article>
+        <article class="card featured">
+          <a class="shot" href="https://github.com/WitchwoodVillageDev/RetroArcade"><img src="img/retro-arcade.webp" width="1287" height="728" loading="lazy" alt="Retro Arcade launcher: a grid of 20 pixel-art game thumbnails with Rustwake, a side-scrolling shooter, selected"></a>
+          <h3>Retro Arcade: 20 games in Godot</h3>
+          <p>Twenty retro games built in Godot 4.6, from a platformer, dungeon crawler and fighting game to tower defence, a turn-based RPG and a rhythm game, plus a launcher that runs them all. Each one plays with mouse and keyboard or a controller.</p>
+          <ul class="feature-list">
+            <li><strong>Shared engine kit:</strong> one base class handles title, pause, game over, HUD, high scores and screen shake, so each of the 19 newer games is a single script that overrides four hooks. The kit also covers unified keyboard, mouse and controller input (twin-stick aiming, rumble), particles and effects</li>
+            <li><strong>Sound in code:</strong> every sound effect and chiptune track is synthesised at runtime, with no audio files</li>
+            <li><strong>Tested and packaged:</strong> headless smoke tests play each game with random input; Python scripts set up all 21 projects, sync the kit, generate icons and export a standalone Windows .exe for every game</li>
+          </ul>
+          <ul class="tags"><li>Godot 4.6</li><li>GDScript</li><li>Game architecture</li><li>Python tooling</li><li>Automated testing</li></ul>
+          <div class="links"><a href="https://github.com/WitchwoodVillageDev/RetroArcade">Source on GitHub ↗</a></div>
         </article>
         <article class="card featured">
           <h3>Process-queue optimization</h3>
@@ -215,6 +229,7 @@
           <div class="org">Independent</div>
           <ul>
             <li>Designed, built and operate <a href="https://counterpoint-debate.com">Counterpoint</a>, a live video/audio debate platform with real-time AI fact checking (Node.js, WebRTC, PostgreSQL, Gemini on Google Cloud)</li>
+            <li>Built <a href="https://github.com/WitchwoodVillageDev/RetroArcade">Retro Arcade</a>, 20 Godot games on a shared engine kit, with headless smoke tests and automated Windows builds</li>
             <li>Sole software developer working with an artist and a sound engineer; own design, implementation, debugging and release</li>
             <li>Created tutorials on scalable software design viewed by tens of thousands of aspiring developers</li>
             <li>Use AI-assisted tools (Claude Code, GitHub Copilot, LLMs) daily to speed up development and debugging</li>
